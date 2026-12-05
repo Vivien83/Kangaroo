@@ -39,6 +39,19 @@ Chromium) · guide utilisateur de 111 pages en français, anglais et chinois · 
 
 ## Kangaroo IA — un agent qui agit vraiment
 
+<table>
+<tr>
+<td width="44%"><img src="docs/screens/mobile-conversation.png" alt="Sur le téléphone : Kangaroo IA trouve la cause d’une erreur 502, répare, vérifie"></td>
+<td>
+<b>Une demande, du début à la fin.</b><br><br>
+« Le site renvoie une erreur 502, tu peux regarder ? »<br><br>
+Kangaroo IA vérifie le serveur, lit les journaux, trouve la cause (disque plein), propose la réparation, prend un
+instantané, applique après accord, vérifie que le site répond — et résume avant / après.<br><br>
+Chaque carte montre la commande exacte, le serveur et la durée. ⏪ remet le serveur comme avant.
+</td>
+</tr>
+</table>
+
 <p align="center"><img src="docs/screens/mobile.png" alt="Sur le téléphone : conversation, Outils, Courrier, voix" width="100%"></p>
 
 - **Agent à outils façon Claude Code** : commandes sur les serveurs, lecture / écriture de fichiers, recherche web,
