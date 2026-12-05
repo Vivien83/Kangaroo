@@ -1,193 +1,190 @@
 <p align="center">
-  <img src="docs/screens/desktop-agent.png" alt="Kangaroo AI fixing a 502 error on a server, from Kangaroo Desktop" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/hero-dark.webp">
+  <img src="docs/brand/hero-light.webp" alt="Kangaroo — one AI for your phone, your servers and your computers" width="100%">
+</picture>
 </p>
-
-<h1 align="center">Kangaroo</h1>
-
-<p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
-
-<p align="center"><b>One AI that works across your phone, your servers and your computers — and asks before it touches anything.</b></p>
 
 <p align="center">
-Android · Linux servers (VPS) · Mac / Linux desktop &nbsp;—&nbsp; Grok, ChatGPT, Claude, Gemini, Mistral, local models
+  <a href="#kangaroo-ai"><b>Kangaroo AI</b></a> &nbsp;·&nbsp;
+  <a href="#kangaroo-desktop"><b>Desktop</b></a> &nbsp;·&nbsp;
+  <a href="#voice-and-everyday-life"><b>Voice</b></a> &nbsp;·&nbsp;
+  <a href="#grok-built-in"><b>Grok</b></a> &nbsp;·&nbsp;
+  <a href="#security"><b>Security</b></a> &nbsp;·&nbsp;
+  <a href="README.fr.md">Français</a>
 </p>
 
-> The full source is private for now. A live demo is available anytime.
-> Every screenshot on this page comes from the real app (the app's web build and the real Kangaroo Desktop client,
-> driven by Chromium), with sample data.
+<br>
 
----
+Kangaroo is an **autonomous, multi-device AI system**. The same agent engine runs on the phone, on the computer and on
+your servers — with the same memory, the same rules and the same approvals. It started as an SSH client for Android and
+grew into a full agent harness: it reads, diagnoses, fixes, codes and automates. Anything risky waits for your approval,
+every change can be undone, and secrets never reach a model.
 
-## What it is
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/stats-dark.webp">
+  <img src="docs/brand/stats-light.webp" alt="Scale: 480k lines of code, 235 screens, 508 test files, 518 builds, one developer" width="100%">
+</picture>
+</p>
 
-Kangaroo is an **autonomous, multi-device AI system**. The same agent engine runs on the phone, on the computer and
-(in a lighter form) on your servers, with the same memory, the same rules and the same approvals. It started as an SSH
-client for Android and grew into a full agent harness: it reads, diagnoses, fixes, codes and automates.
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/pillars-dark.webp">
+  <img src="docs/brand/pillars-light.webp" alt="On the phone, on your servers, on the computer" width="100%">
+</picture>
+</p>
 
-| | |
-|---|---|
-| **On the phone** | full SSH / SFTP / mosh client, Kangaroo AI (tool-using agent), the phone's voice assistant, email, smart home, car |
-| **On your servers** | the AI acts over SSH; a 24/7 server agent (Telegram, Discord, Slack, WhatsApp, email, webhooks, missions) |
-| **On the computer** | Kangaroo Desktop: linked to the phone (end-to-end encrypted) or standalone, with screen, mouse, browser and terminal |
+<br>
 
-**Scale**: ~480,000 lines (TypeScript, Kotlin, Rust) · 235 screens · 69 tool families for the agent · 508 automated
-test files, including end-to-end tests against real services (sshd, Dovecot, git, Docker, Chromium) · a 111-page user
-guide in French, English and Chinese · 4 internal penetration tests · 518 builds. Built solo, every day, with coding agents.
+## Kangaroo AI
 
----
+**One request, start to finish.** *“The shop site returns a 502 since this morning, can you look at prod?”* — Kangaroo AI
+checks the server, reads the logs, finds the cause (disk full), proposes the fix, takes a snapshot, applies it after your
+approval, checks that the site answers, and sums up before / after. Every card shows the exact command, the server and
+the duration.
 
-## Kangaroo AI — an agent that actually does the work
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/phones-1-dark.webp">
+  <img src="docs/brand/phones-1-light.webp" alt="On the phone: the agent at work, Tools, Mail, Voice" width="100%">
+</picture>
+</p>
 
-<table>
-<tr>
-<td width="44%"><img src="docs/screens/mobile-conversation.png" alt="On the phone: Kangaroo AI finds the cause of a 502 error, fixes it, checks it"></td>
-<td>
-<b>One request, start to finish.</b><br><br>
-"The shop site returns a 502 since this morning, can you look at prod?"<br><br>
-Kangaroo AI checks the server, reads the logs, finds the cause (disk full), proposes the fix, takes a snapshot,
-applies it after approval, checks that the site answers — and sums up before / after.<br><br>
-Every card shows the exact command, the server and the duration. ⏪ puts the server back as it was.<br><br>
-<i>(The interface is in French: the app speaks French, English and Chinese.)</i>
-</td>
-</tr>
-</table>
+- **A tool-using agent in the spirit of Claude Code** — commands on real servers, files, web search, parallel sub-agents,
+  durable workflows that resume after a cut, goal mode, a tracked plan, automatic compaction, 40+ slash commands.
+- **Plan · Ask · Auto** — in Auto, only what is truly critical is asked; destructive actions are confirmed by sliding.
+- **Undo everything** — a snapshot on the server before every change, and a versioned history of every file touched.
+- **Extensible** — MCP (40+ servers, OAuth, code mode), Claude-Code-compatible hooks and skills, memory, Spaces with
+  their own sources (Drive, OneDrive, Dropbox, Nextcloud, servers).
+- **Any model, subscriptions first** — SuperGrok, ChatGPT, API keys (xAI, Anthropic, OpenAI, Gemini, Mistral, Groq,
+  OpenRouter), OpenAI-compatible providers and local models.
 
-<p align="center"><img src="docs/screens/mobile.png" alt="On the phone: conversation, Tools, Mail, Voice" width="100%"></p>
+### Several AIs, side by side
 
-- **A tool-using agent in the spirit of Claude Code**: commands on servers, reading and writing files, web search,
-  parallel sub-agents, durable workflows that resume after a cut, goal mode (`/goal`), a tracked task plan, automatic
-  compaction, 40+ slash commands.
-- **Plan / Ask / Auto modes**: in Auto, only what is truly critical is asked (destructive, secrets, data leaving,
-  access files). Destructive actions are confirmed by sliding or typing a word.
-- **Everything can be undone**: a snapshot is taken on the server before every change; ⏪ restores it. Versioned history
-  of every file the AI touched.
-- **Sandbox** for Auto mode (`@anthropic-ai/sandbox-runtime`), **AI judge**, **second opinion** from another model,
-  signed team rules.
-- **MCP** (40+ servers in the catalog, OAuth, code mode), Claude-Code-compatible **hooks** and **skills**, **memory**
-  in files and facts, **Spaces** with their own sources (phone, Drive, OneDrive, Dropbox, Nextcloud, servers).
-- **Subscriptions first**: ChatGPT, **SuperGrok / X Premium+**, API accounts (Anthropic, OpenAI, xAI, Gemini, Mistral,
-  Groq, OpenRouter), OpenAI-compatible providers and local models. Automatic model choice per kind of request.
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/frame-arena-dark.webp">
+  <img src="docs/brand/frame-arena-light.webp" alt="Arena: GPT, Claude and Grok answer the same question; a judge compares" width="100%">
+</picture>
+</p>
 
-### Several AIs side by side
+The **Arena** asks several models the same question, lets them debate, and a judge from another account compares.
+In code mode, each AI works in its own git worktree — the tests decide.
 
-<p align="center"><img src="docs/screens/desktop-arena.png" alt="Arena: three models answer, a judge compares" width="100%"></p>
+### Teams of agents
 
-The **Arena** asks several models the same question (here GPT, Claude and Grok), lets them debate, then a judge from
-another account compares. In code mode, each AI works in its own git worktree and the tests decide.
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/frame-mission-dark.webp">
+  <img src="docs/brand/frame-mission-light.webp" alt="A live mission: lead, reader, analyst and guard" width="100%">
+</picture>
+</p>
 
-### Teams of agents: Missions
+**Missions** turn one sentence into a team — lead, readers, analysts, actors and a guard — with its tools, servers and
+budget. Triggered by a schedule, a signed webhook, a server metric, a new file, an email or another mission. On the phone
+or on the server agent, 24/7.
 
-<p align="center"><img src="docs/screens/desktop-mission.png" alt="A live mission: lead, reader, analyst, guard" width="100%"></p>
-
-One sentence is enough: Kangaroo prepares a team (lead, readers, analysts, actors, guard), its tools, its servers and its
-budget. Triggers: schedule, signed webhook, a server metric, a new file, an email, a notification, the end of another
-mission. On the phone or on the server agent, 24/7.
-
----
+<br>
 
 ## Kangaroo Desktop
 
-<p align="center"><img src="docs/screens/desktop-agent-dark.png" alt="Kangaroo Desktop, dark theme" width="100%"></p>
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/frame-desktop-dark-dark.webp">
+  <img src="docs/brand/frame-desktop-dark-light.webp" alt="Kangaroo Desktop, dark theme" width="100%">
+</picture>
+</p>
 
-- **Linked to the phone** by QR code and a 6-digit code (X25519 + AES-GCM): the phone stays the source of truth and the
-  only holder of secrets. Over the Internet, the link goes through a relay on one of your own servers.
-- **Standalone**: the same agent engine runs on the computer (embedded Bun), with its scheduled tasks, channels
-  (Telegram, email), screen and mouse control, a controlled browser (separate profile, all traffic filtered), and local
-  models downloaded and verified (llama.cpp, Metal).
-- **Infinite mode**: a borderless workspace where you place conversations, terminals, files, notes, canvases, missions
-  and the AI's browser — and the agent sees what is placed around it.
+- **Linked to the phone** by QR code and a 6-digit code (X25519 + AES-GCM). The phone stays the only holder of secrets;
+  over the Internet, the link goes through a relay on one of your own servers.
+- **Or standalone** — the same agent engine on the computer, with scheduled tasks, Telegram and email channels, screen
+  and mouse control, a controlled browser, and verified local models (llama.cpp, Metal).
+- **Infinite mode** — a borderless workspace for conversations, terminals, files, notes, missions and the AI’s browser.
+  The agent sees what is placed around it.
 
-<p align="center"><img src="docs/screens/desktop-infini.png" alt="Infinite mode: a conversation, a note, a terminal and files on one canvas" width="100%"></p>
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/frame-infini-dark.webp">
+  <img src="docs/brand/frame-infini-light.webp" alt="Infinite mode: conversation, note, terminal and files on one canvas" width="100%">
+</picture>
+</p>
 
----
+<br>
 
-## Voice
+## Voice and everyday life
 
-- **Kangaroo Live**: a real-time voice conversation for everyday use — engine of your choice, including **Grok Voice**
-  (xAI realtime API): the app's tools are called by voice, approvals are given out loud, speaking over it interrupts.
-- **The phone's assistant** instead of Gemini (side button): it sees the screen, sends SMS and messages (WhatsApp,
-  Telegram, Signal…), handles the calendar, settings and calls; it can use other apps through the companion app.
-- **"Hey Kangourou"**: a custom-trained wake word (pure Kotlin engine), with an optional "only my voice".
-- **Dictation everywhere**: floating bubble and voice keyboard, live, turning speech into clean writing.
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/phones-2-dark.webp">
+  <img src="docs/brand/phones-2-light.webp" alt="Smart home, model routing, diagnostics, dark theme" width="100%">
+</picture>
+</p>
 
-## The rest of your digital life
+- **Kangaroo Live** — real-time voice conversation, with **Grok Voice** as an engine: tools called by voice, approvals
+  given out loud.
+- **The phone’s assistant** instead of Gemini — it sees the screen, sends messages, handles calls, calendar and settings,
+  and uses other apps through a companion app. **“Hey Kangourou”** wake word, dictation everywhere.
+- **Email** with a Rust IMAP/SMTP engine and phishing detection · **unified memory** of email, meetings, calendar and
+  GitHub · **smart home** in local (Matter, Hue, Shelly, ESPHome, TaHoma, Tuya, IKEA) · a **full GitHub client** ·
+  **meetings** · **Ubuntu on the phone**.
+- **A real SSH client** — tmux, mosh rewritten in Kotlin, embedded Tailscale, hardware keys and FIDO2, post-quantum key
+  exchange.
 
-<p align="center"><img src="docs/screens/mobile-2.png" alt="Smart home, model choice, diagnostics, dark theme" width="100%"></p>
+<br>
 
-- **Email**: IMAP / SMTP engine written in Rust (SQLCipher-encrypted store), Gmail-style sorting, phishing detection,
-  a memory of your emails (appointments, parcels, bills) and reminders created on their own.
-- **Unified memory "What Kangaroo knows"**: email, conversations, meetings, calendar, GitHub, servers — linked by person,
-  organization and reference, and found again by the agent.
-- **Smart home**: TaHoma, Tuya, Matter, Philips Hue, Shelly, ESPHome, IKEA Dirigera — **locally** whenever possible.
-- **A full GitHub client** in the app: repositories, code, PRs (review, suggestions, merge), issues, Actions, releases.
-- **Meetings**: recording that survives a crash, transcription, minutes, voice recognition.
-- **Linux on the phone**: Ubuntu inside the phone (proot, or a virtual machine on Pixel), ready to code.
+## Grok, built in
 
-## A real SSH client
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/grok-dark.webp">
+  <img src="docs/brand/grok-light.webp" alt="Grok in Kangaroo: SuperGrok sign-in, xAI API with x_search, Grok Voice, Grok Imagine, server agent" width="100%">
+</picture>
+</p>
 
-<p align="center"><img src="docs/screens/terminal.png" alt="Terminal: df, free, docker ps" width="70%"></p>
-
-xterm.js, tmux, **mosh rewritten in Kotlin**, embedded Tailscale (no Android VPN), hardware keys (Keystore / StrongBox)
-and FIDO2, OpenSSH certificates, **post-quantum key exchange** (ML-KEM / sntrup761), a signed knock-to-open SSH door,
-key rotation across the whole fleet, SFTP explorer.
-
----
-
-## Security — the ground rule
-
-An AI with its hands on servers must be restrained by design, not by promise.
-
-- **Secrets never go to a model**: keys and passwords stay in the phone's vault (Android Keystore) and are masked in
-  every tool output.
-- **Every risky action is approved by you**, and what counts as "risky" is decided by the app, not by the model
-  (classifier tested on a corpus of ~660 real commands and 180 injection attempts).
-- **Anything from outside** (web pages, emails, server output, notifications) is treated as data, never as instructions;
-  a decision model flags injection attempts.
-- **Four internal penetration tests**, documented and replayed automatically on every build.
-
----
-
-## Grok in Kangaroo
-
-| | |
-|---|---|
-| **SuperGrok / X Premium+ subscription** | device-code sign-in, used by the agent, the Arena, memory, cards |
-| **xAI API** | Responses API, native `web_search` and `x_search` |
-| **Grok Voice** | real-time engine of Kangaroo Live and of the phone's assistant, app tools called by voice |
-| **Grok Imagine** | images and videos from the conversation |
-| **Server agent** | runs on the Grok subscription (a session separate from the phone's) |
-
-## Why Grok for Builders
+### Why Grok for Builders
 
 Kangaroo is built by one person with coding agents, so how fast it moves depends directly on model capacity. Access to
 Grok would go first into building it:
 
-- **Ship faster** — finish what's left before real users get it: Android Auto, Kangaroo Desktop on Windows, the Play
+- **Ship faster** — finish what’s left before real users get it: Android Auto, Kangaroo Desktop on Windows, the Play
   Store release, and agent reliability on long tasks, developing with Grok Build.
 - **Make Grok the default engine** — the integration is built and working. With real capacity I can test it at scale
-  (sub-agents, 24/7 missions, real-time voice with Grok Voice), measure it and fix what needs fixing, so Grok becomes
-  Kangaroo's default rather than one option among many.
-- **Send real feedback to xAI** — a multi-device agent using the Responses API, `x_search`, realtime Grok Voice and Grok
-  Imagine stress-tests the platform in real conditions. I can report precise findings: behaviors, limits, bugs.
+  (sub-agents, 24/7 missions, real-time Grok Voice), measure it and fix what needs fixing.
+- **Send real feedback to SpaceXSI** — a multi-device agent using the Responses API, `x_search`, realtime Grok Voice and
+  Grok Imagine stress-tests the platform in real conditions. I can report precise findings: behaviors, limits, bugs.
+
+<br>
+
+## Security
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/security-dark.webp">
+  <img src="docs/brand/security-light.webp" alt="Secrets never reach a model, risky actions are approved, everything can be undone, outside text is data" width="100%">
+</picture>
+</p>
+
+Classifier tested on ~660 real commands and 180 injection attempts · four internal penetration tests, replayed on every
+build · secrets in the Android Keystore, masked in every tool output.
+
+<br>
 
 ## Sharing
 
 I learned almost everything I know from what others chose to share, and Kangaroo stands on open source work. Sharing
 matters in every direction and at every level. Kangaroo itself stays mine, but I plan to open-source self-contained
-parts others could reuse, such as the Kotlin mosh client and the wake-word engine. I'll also share progress on X:
-demos, updates, and what I learn building with Grok.
+parts others could reuse — such as the Kotlin mosh client and the wake-word engine — and to share progress on X.
 
 ## Status
 
-**In daily use**: SSH client, Kangaroo AI (phone and servers), server agent, Missions, Kangaroo Desktop (linked, and
-standalone on Linux), email, voice and dictation, Grok Voice, the phone's assistant.
+**In daily use** — SSH client, Kangaroo AI on phone and servers, server agent, Missions, Kangaroo Desktop, email, voice and
+dictation, Grok Voice, the phone’s assistant.
+**In progress** — Android Auto, Kangaroo Desktop on Windows, the Play Store release.
 
-**In progress / not yet validated in real conditions**: Android Auto (dashboard, navigation, "call Kangaroo"), some
-smart home devices, Kangaroo Desktop on Windows, the Play Store release.
-
----
+<br>
 
 <p align="center">
-Source code private for now. Live demo on request.<br>
-© 2026 — all rights reserved.
+<sub>Every screenshot comes from the real app, with sample data. The interface shown is in French — the app speaks French, English and Chinese.<br>
+Source code private for now · live demo on request · © 2026 — all rights reserved.</sub>
 </p>
